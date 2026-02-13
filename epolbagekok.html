@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>SITUNG LOMBA · SMAN 7 Palembang</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5efe6;
+            font-family: 'Poppins', sans-serif;
+            color: #2c3e2f;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            background: #f5efe6;
+        }
+
+        /* Header - Simpel Tapi Elegan */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #c9ab7b50;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #3a5e4c;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            color: #c9ab7b;
+            margin-right: 6px;
+        }
+
+        .menu-icon {
+            color: #3a5e4c;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* Hero - Islamic Pattern */
+        .hero {
+            background: #3a5e4c;
+            color: white;
+            padding: 32px 24px;
+            border-radius: 28px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M50 20 L60 40 L50 60 L40 40 Z" fill="white"/><circle cx="50" cy="50" r="15" fill="white"/></svg>');
+            background-size: cover;
+            opacity: 0.15;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .hero h1 span {
+            color: #e4c9a0;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: #e4c9a0;
+            color: #2c5a44;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Countdown - Simple */
+        .countdown-wrap {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 20px -10px rgba(0,0,0,0.1);
+            border: 1px solid #e4d5c0;
+        }
+
+        .countdown-title {
+            text-align: center;
+            color: #7a6b5a;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .countdown-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .countdown-item {
+            flex: 1;
+            background: #f8f2ea;
+            border-radius: 16px;
+            padding: 12px 0;
+            text-align: center;
+        }
+
+        .countdown-num {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #3a5e4c;
+        }
+
+        .countdown-label {
+            font-size: 0.6rem;
+            color: #8b7a67;
+            text-transform: uppercase;
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: #3a5e4c;
+        }
+
+        .section-title i {
+            color: #c9ab7b;
+            font-size: 1.4rem;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #c9ab7b, transparent);
+        }
+
+        /* Lomba Cards */
+        .lomba-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .lomba-card {
+            background: white;
+            border-radius: 22px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #e4d5c0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lomba-card:active {
+            background: #f5efe6;
+            transform: scale(0.99);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: #e9dccd;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3a5e4c;
+            font-size: 1.8rem;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-content h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c5a44;
+            margin-bottom: 2px;
+        }
+
+        .card-content p {
+            color: #8b7a67;
+            font-size: 0.8rem;
+        }
+
+        .card-tag {
+            background: #e9dccd;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #3a5e4c;
+        }
+
+        /* Simulasi Panel */
+        .simulasi-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 40px;
+            border: 1px solid #e4d5c0;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e9dccd;
+        }
+
+        .panel-header i {
+            font-size: 1.4rem;
+            color: #c9ab7b;
+        }
+
+        .panel-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3a5e4c;
+        }
+
+        .panel-badge {
+            margin-left: auto;
+            background: #e9dccd;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #3a5e4c;
+        }
+
+        /* SAHAYA */
+        .quran-box {
+            background: #eef3ed;
+            border-radius: 24px;
+            padding: 24px 16px;
+            margin-bottom: 24px;
+            text-align: center;
+            border: 1px solid #d4c5b0;
+        }
+
+        .arabic-lg {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: #3a5e4c;
+            margin: 16px 0;
+        }
+
+        .arabic-gap {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            background: #f5efe6;
+            border: 2px dashed #c9ab7b;
+            border-radius: 20px;
+            padding: 16px;
+            margin: 16px 0;
+            color: #5a4a3a;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #f5efe6;
+            border: 1px solid #d4c5b0;
+            border-radius: 40px;
+            padding: 14px 8px;
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background: #e9dccd;
+        }
+
+        .option-btn.correct {
+            background: #5c9e7a;
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: #c45a5a;
+            color: white;
+        }
+
+        .score-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .score-box span {
+            background: #c9ab7b;
+            color: white;
+            padding: 8px 32px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .btn {
+            background: #3a5e4c;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 40px;
+            width: 100%;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn:active {
+            opacity: 0.9;
+        }
+
+        /* A&B */
+        .turn-badge {
+            background: #e9dccd;
+            color: #3a5e4c;
+            padding: 6px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+        }
+
+        .question-card {
+            background: #f5efe6;
+            border: 1px solid #d4c5b0;
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .question-card i {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #c9ab7b;
+            color: white;
+            padding: 4px 20px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+
+        .area-row {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .area {
+            flex: 1;
+            border: 2px solid;
+            border-radius: 20px;
+            padding: 20px 8px;
+            text-align: center;
+            background: white;
+            cursor: pointer;
+        }
+
+        .area.a {
+            border-color: #5c8c9e;
+        }
+
+        .area.b {
+            border-color: #b57c6b;
+        }
+
+        .arena {
+            position: relative;
+            height: 100px;
+            background: #e9dccd;
+            border-radius: 60px;
+            margin: 30px 0;
+        }
+
+        .player {
+            position: absolute;
+            bottom: 15px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: left 0.3s ease;
+        }
+
+        .player1 {
+            background: #5c8c9e;
+            left: 15%;
+        }
+
+        .player2 {
+            background: #b57c6b;
+            left: 65%;
+        }
+
+        .marker {
+            position: absolute;
+            bottom: -20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #7a6b5a;
+        }
+
+        .marker-left { left: 15%; }
+        .marker-right { left: 65%; }
+
+        /* PIRAMID */
+        .pyramid-turn {
+            background: #e9dccd;
+            color: #3a5e4c;
+            padding: 6px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .pyramid-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .pyramid-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .pyramid-num {
+            width: 64px;
+            height: 64px;
+            background: #f5efe6;
+            border: 2px solid #d4c5b0;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #3a5e4c;
+            cursor: pointer;
+        }
+
+        .pyramid-num.selected {
+            background: #c9ab7b;
+            color: white;
+        }
+
+        .clue-box {
+            background: #eef3ed;
+            border: 1px solid #d4c5b0;
+            border-radius: 24px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .clue-box::before {
+            content: '💡';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #c9ab7b;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .bubble.p1 {
+            background: #5c8c9e;
+            color: white;
+            align-self: flex-start;
+        }
+
+        .bubble.p2 {
+            background: #b57c6b;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid #d4c5b0;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .result-box {
+            padding: 12px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        .result-box.correct {
+            background: #e0f0e8;
+            border: 2px solid #5c9e7a;
+            color: #2d6a4f;
+        }
+
+        .result-box.wrong {
+            background: #ffe6e6;
+            border: 2px solid #c45a5a;
+            color: #b33f3f;
+        }
+
+        /* Video Section */
+        .video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .video-item {
+            background: white;
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #e4d5c0;
+            cursor: pointer;
+        }
+
+        .video-icon {
+            width: 50px;
+            height: 50px;
+            background: #e9dccd;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3a5e4c;
+        }
+
+        /* Form */
+        .form-box {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 40px;
+            border: 1px solid #e4d5c0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            color: #7a6b5a;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #d4c5b0;
+            border-radius: 16px;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #c9ab7b;
+        }
+
+        /* Admin */
+        .admin-box {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            margin: 40px 0;
+            text-align: center;
+            border: 2px solid #c9ab7b;
+        }
+
+        .admin-box i {
+            font-size: 2.8rem;
+            color: #c9ab7b;
+            margin-bottom: 12px;
+        }
+
+        .admin-box h3 {
+            font-size: 1.4rem;
+            color: #3a5e4c;
+            margin-bottom: 20px;
+        }
+
+        .admin-pass {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #d4c5b0;
+            border-radius: 40px;
+            margin: 16px 0;
+            text-align: center;
+        }
+
+        .admin-error {
+            color: #c45a5a;
+            display: none;
+            margin: 8px 0;
+        }
+
+        .admin-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            margin: 40px 0;
+            border: 2px solid #c9ab7b;
+            display: none;
+        }
+
+        .admin-panel.show {
+            display: block;
+        }
+
+        .stats-mini {
+            display: flex;
+            justify-content: space-between;
+            background: #f5efe6;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stats-mini .angka {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #c9ab7b;
+        }
+
+        .data-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .data-item {
+            background: #f5efe6;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 10px;
+            border-left: 4px solid #c9ab7b;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .admin-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-export {
+            background: #3a5e4c;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #c45a5a;
+            color: white;
+        }
+
+        .btn-logout {
+            background: #e9dccd;
+            color: #3a5e4c;
+        }
+
+        /* Jadwal */
+        .jadwal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .jadwal-item {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            border-left: 6px solid #c9ab7b;
+        }
+
+        .jadwal-tgl {
+            color: #7a6b5a;
+            font-size: 0.8rem;
+        }
+
+        .jadwal-nama {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #3a5e4c;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e4d5c0;
+        }
+
+        .stat-card .big {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #c9ab7b;
+        }
+
+        /* Footer */
+        .footer {
+            background: #3a5e4c;
+            color: white;
+            padding: 40px 20px 20px;
+            border-radius: 40px 40px 0 0;
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo i {
+            color: #e4c9a0;
+        }
+
+        .footer-address {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px solid #e4c9a050;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo"><i class="fas fa-moon"></i> situng</div>
+            <div class="menu-icon" onclick="alert('Menu\n🏠 Home\n🎯 Lomba\n📹 Video\n📝 Daftar')">☰</div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <h1>Ramadhan <span>Festival</span></h1>
+            <p>SMAN 7 Palembang 1447 H</p>
+            <div class="hero-badge">3 lomba utama</div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-wrap">
+            <div class="countdown-title">menuju ramadhan</div>
+            <div class="countdown-row">
+                <div class="countdown-item"><div class="countdown-num" id="days">15</div><div class="countdown-label">hari</div></div>
+                <div class="countdown-item"><div class="countdown-num" id="hours">12</div><div class="countdown-label">jam</div></div>
+                <div class="countdown-item"><div class="countdown-num" id="minutes">45</div><div class="countdown-label">menit</div></div>
+                <div class="countdown-item"><div class="countdown-num" id="seconds">30</div><div class="countdown-label">detik</div></div>
+            </div>
+        </div>
+
+        <!-- Lomba Cards -->
+        <div class="section-title">
+            <i class="fas fa-star"></i>
+            <h3>Lomba</h3>
+            <div class="section-line"></div>
+        </div>
+        <div class="lomba-list">
+            <div class="lomba-card" onclick="showLomba('sahaya')">
+                <div class="card-icon"><i class="fas fa-quran"></i></div>
+                <div class="card-content">
+                    <h4>Sahaya</h4>
+                    <p>Sambung ayat Al-Qur'an</p>
+                </div>
+                <div class="card-tag">1p</div>
+            </div>
+            <div class="lomba-card" onclick="showLomba('ab')">
+                <div class="card-icon"><i class="fas fa-people-arrows"></i></div>
+                <div class="card-content">
+                    <h4>A & B</h4>
+                    <p>Pilih area A atau B</p>
+                </div>
+                <div class="card-tag">2p</div>
+            </div>
+            <div class="lomba-card" onclick="showLomba('pyramid')">
+                <div class="card-icon"><i class="fas fa-pyramid"></i></div>
+                <div class="card-content">
+                    <h4>Piramid</h4>
+                    <p>Tebak kata dari clue</p>
+                </div>
+                <div class="card-tag">2p</div>
+            </div>
+        </div>
+
+        <!-- Simulasi Panel -->
+        <div class="simulasi-panel">
+            <!-- SAHAYA -->
+            <div id="sahayaSim" class="sahayaSim">
+                <div class="panel-header">
+                    <i class="fas fa-quran"></i>
+                    <h3>Sahaya</h3>
+                    <span class="panel-badge">1p</span>
+                </div>
+                <div class="quran-box">
+                    <div class="arabic-lg">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                    <div class="arabic-gap" id="ayatGap">الْحَمْدُ لِلَّهِ رَبِّ ... ؟</div>
+                </div>
+                <div class="option-grid" id="sahayaOpts">
+                    <div class="option-btn" onclick="cekSahaya(this, 'العلمين')">الْعَلَمِينَ</div>
+                    <div class="option-btn" onclick="cekSahaya(this, 'الرحمن')">الرَّحْمَٰنِ</div>
+                    <div class="option-btn" onclick="cekSahaya(this, 'العالمين')">الْعَالَمِينَ</div>
+                    <div class="option-btn" onclick="cekSahaya(this, 'الرحيم')">الرَّحِيمِ</div>
+                </div>
+                <div class="score-box">
+                    <span id="sahayaScore">Skor: 0</span>
+                </div>
+                <button class="btn" onclick="nextSahaya()">Ayat Berikutnya</button>
+            </div>
+
+            <!-- A&B -->
+            <div id="abSim" class="abSim hidden">
+                <div class="panel-header">
+                    <i class="fas fa-people-arrows"></i>
+                    <h3>A & B</h3>
+                    <span class="panel-badge">2p</span>
+                </div>
+                <div class="turn-badge" id="abTurn">Giliran Player 1</div>
+                <div class="question-card">
+                    <i class="fas fa-question"></i>
+                    <div id="abQuest">Siapa nabi pertama?</div>
+                </div>
+                <div class="area-row">
+                    <div class="area a" onclick="pilihArea('A')">
+                        <div style="font-size:2.2rem">A</div>
+                        <div id="areaAText">Nabi Adam</div>
+                    </div>
+                    <div class="area b" onclick="pilihArea('B')">
+                        <div style="font-size:2.2rem">B</div>
+                        <div id="areaBText">Nabi Ibrahim</div>
+                    </div>
+                </div>
+                <div class="arena">
+                    <div class="player player1" id="p1">P1</div>
+                    <div class="player player2" id="p2">P2</div>
+                    <div class="marker marker-left">A</div>
+                    <div class="marker marker-right">B</div>
+                </div>
+                <button class="btn" onclick="nextAB()">Lanjut Giliran</button>
+            </div>
+
+            <!-- PIRAMID -->
+            <div id="pyramidSim" class="pyramidSim hidden">
+                <div class="panel-header">
+                    <i class="fas fa-pyramid"></i>
+                    <h3>Piramid</h3>
+                    <span class="panel-badge">2p</span>
+                </div>
+                <div class="pyramid-turn" id="pyramidTurn">Giliran Player 1 · Beri Clue</div>
+                <div class="pyramid-grid">
+                    <div class="pyramid-row"><div class="pyramid-num" onclick="pilihPyramid(1)">1</div></div>
+                    <div class="pyramid-row">
+                        <div class="pyramid-num" onclick="pilihPyramid(2)">2</div>
+                        <div class="pyramid-num" onclick="pilihPyramid(3)">3</div>
+                    </div>
+                    <div class="pyramid-row">
+                        <div class="pyramid-num" onclick="pilihPyramid(4)">4</div>
+                        <div class="pyramid-num" onclick="pilihPyramid(5)">5</div>
+                        <div class="pyramid-num" onclick="pilihPyramid(6)">6</div>
+                    </div>
+                </div>
+                <div class="clue-box" id="clueArea">Klik angka untuk lihat clue</div>
+                <div class="chat-area" id="chatArea"></div>
+                <div class="input-row">
+                    <input type="text" class="input-field" id="tebakInput" placeholder="Tebakan...">
+                    <button class="btn" style="width:auto; padding:14px 20px;" onclick="tebakPyramid()">Tebak</button>
+                </div>
+                <div id="hasilPyramid" class="result-box" style="display:none"></div>
+                <button class="btn" style="margin-top:16px;" onclick="nextPyramid()">Soal Berikutnya</button>
+            </div>
+        </div>
+
+        <!-- Video Tutorial -->
+        <div class="section-title">
+            <i class="fas fa-video"></i>
+            <h3>Video</h3>
+            <div class="section-line"></div>
+        </div>
+        <div class="video-list">
+            <div class="video-item" onclick="playVideo('sahaya')">
+                <div class="video-icon"><i class="fas fa-play"></i></div>
+                <div><strong>Tutorial Sahaya</strong><br><span style="color:#7a6b5a;">Sambung ayat</span></div>
+            </div>
+            <div class="video-item" onclick="playVideo('ab')">
+                <div class="video-icon"><i class="fas fa-play"></i></div>
+                <div><strong>Tutorial A & B</strong><br><span style="color:#7a6b5a;">Pilih area</span></div>
+            </div>
+            <div class="video-item" onclick="playVideo('pyramid')">
+                <div class="video-icon"><i class="fas fa-play"></i></div>
+                <div><strong>Tutorial Piramid</strong><br><span style="color:#7a6b5a;">Tebak kata</span></div>
+            </div>
+        </div>
+
+        <!-- Form Pendaftaran -->
+        <div class="section-title">
+            <i class="fas fa-pen"></i>
+            <h3>Daftar</h3>
+            <div class="section-line"></div>
+        </div>
+        <div class="form-box">
+            <form id="daftarForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" class="form-control" id="nama" required>
+                </div>
+                <div class="form-group">
+                    <label>Kelas</label>
+                    <input type="text" class="form-control" id="kelas" required>
+                </div>
+                <div class="form-group">
+                    <label>No. WhatsApp</label>
+                    <input type="tel" class="form-control" id="wa" required>
+                </div>
+                <div class="form-group">
+                    <label>Pilih Lomba</label>
+                    <select class="form-control" id="lomba" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="SAHAYA">Sahaya (Individu)</option>
+                        <option value="A&B">A & B (Tim 2 Orang)</option>
+                        <option value="PIRAMID">Piramid (Tim 2 Orang)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nama Partner (jika beregu)</label>
+                    <input type="text" class="form-control" id="partner">
+                </div>
+                <button type="submit" class="btn">Daftar</button>
+            </form>
+        </div>
+
+        <!-- Admin Login -->
+        <div class="admin-box" id="loginBox">
+            <i class="fas fa-lock"></i>
+            <h3>Admin Panel</h3>
+            <input type="password" class="admin-pass" id="adminPass" placeholder="Password">
+            <div class="admin-error" id="loginError">Password salah</div>
+            <button class="btn" onclick="loginAdmin()">Masuk</button>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <h3 style="margin-bottom:16px">📋 Data Pendaftar</h3>
+            <div class="stats-mini" id="miniStats"></div>
+            <div class="data-list" id="dataList"></div>
+            <div class="admin-actions">
+                <button class="btn-export" onclick="exportData()">Export</button>
+                <button class="btn-delete" onclick="hapusData()">Hapus</button>
+                <button class="btn-logout" onclick="logoutAdmin()">Keluar</button>
+            </div>
+        </div>
+
+        <!-- Jadwal -->
+        <div class="section-title">
+            <i class="fas fa-calendar"></i>
+            <h3>Jadwal</h3>
+            <div class="section-line"></div>
+        </div>
+        <div class="jadwal-list">
+            <div class="jadwal-item">
+                <div class="jadwal-tgl">15 Maret 2026 · 09.00-12.00</div>
+                <div class="jadwal-nama">Sahaya</div>
+                <div>📍 Masjid Sekolah</div>
+            </div>
+            <div class="jadwal-item">
+                <div class="jadwal-tgl">16 Maret 2026 · 09.00-12.00</div>
+                <div class="jadwal-nama">A & B</div>
+                <div>📍 Aula Utama</div>
+            </div>
+            <div class="jadwal-item">
+                <div class="jadwal-tgl">17 Maret 2026 · 09.00-12.00</div>
+                <div class="jadwal-nama">Piramid</div>
+                <div>📍 Lab Komputer</div>
+            </div>
+        </div>
+
+        <!-- Statistik -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="big" id="totalPeserta">0</div>
+                <div>Total Peserta</div>
+            </div>
+            <div class="stat-card">
+                <div class="big" id="totalSahaya">0</div>
+                <div>Sahaya</div>
+            </div>
+            <div class="stat-card">
+                <div class="big" id="totalAB">0</div>
+                <div>A & B</div>
+            </div>
+            <div class="stat-card">
+                <div class="big" id="totalPiramid">0</div>
+                <div>Piramid</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo"><i class="fas fa-moon"></i> Situng Lomba</div>
+            <div class="footer-address">
+                Jl. Taqwa Mata Merah, Kelurahan Sei Selincah,<br>
+                Kecamatan Kalidoni, Kota Palembang,<br>
+                Sumatera Selatan, Kode Pos 30119
+            </div>
+            <div class="footer-copyright">© 2026 · SMAN 7 Palembang · syaifulhamidX1</div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:white; border-radius:32px; padding:24px; max-width:380px; width:100%; position:relative;">
+            <span style="position:absolute; top:12px; right:18px; font-size:1.8rem; cursor:pointer;" onclick="closeVideo()">&times;</span>
+            <h3 style="margin-bottom:16px; color:#3a5e4c;" id="modalTitle">Video Tutorial</h3>
+            <div style="background:#000; height:200px; border-radius:20px; overflow:hidden;">
+                <iframe id="videoFrame" width="100%" height="100%" style="border:none;" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATA ==========
+        let pendaftar = JSON.parse(localStorage.getItem('situng_islami')) || [];
+        let currentLomba = 'sahaya';
+        let sahayaScore = 0;
+        let abTurn = 1;
+        let pyramidTurn = 1;
+        let pyramidSelected = null;
+        let isAdmin = false;
+
+        const pyramidData = {
+            1: { clue: 'Bangun bangun jangan kesiangan nanti kita telat makan', keywords: ['sahur','makan sahur','bangun'] },
+            2: { clue: 'Waktu yang ditunggu saat adzan maghrib', keywords: ['buka','buka puasa','berbuka','maghrib'] },
+            3: { clue: 'Ibadah malam berjamaah di bulan Ramadhan', keywords: ['tarawih','shalat tarawih'] },
+            4: { clue: 'Makanan manis untuk berbuka puasa', keywords: ['takjil','kolak','kurma'] },
+            5: { clue: 'Waktu shalat yang menandakan mulai puasa', keywords: ['subuh','shalat subuh','imsak'] },
+            6: { clue: 'Zakat yang wajib dibayar sebelum Idul Fitri', keywords: ['fitrah','zakat fitrah','zakat'] }
+        };
+
+        // ========== UTILITY ==========
+        function showLomba(lomba) {
+            document.getElementById('sahayaSim').classList.add('hidden');
+            document.getElementById('abSim').classList.add('hidden');
+            document.getElementById('pyramidSim').classList.add('hidden');
+            document.getElementById(lomba + 'Sim').classList.remove('hidden');
+            currentLomba = lomba;
+        }
+
+        // ========== SAHAYA ==========
+        function cekSahaya(el, jawab) {
+            let benar = (jawab === 'العلمين' || jawab === 'الْعَالَمِينَ');
+            if (benar) {
+                el.classList.add('correct');
+                sahayaScore += 10;
+                document.getElementById('sahayaScore').innerText = 'Skor: ' + sahayaScore;
+            } else {
+                el.classList.add('wrong');
+            }
+            document.querySelectorAll('#sahayaOpts .option-btn').forEach(b => b.style.pointerEvents = 'none');
+            setTimeout(() => {
+                document.querySelectorAll('#sahayaOpts .option-btn').forEach(b => {
+                    b.style.pointerEvents = 'auto';
+                    b.classList.remove('correct','wrong');
+                });
+            }, 1200);
+        }
+
+        function nextSahaya() {
+            let list = [
+                'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ... ؟',
+                'مَالِكِ يَوْمِ ... ؟',
+                'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ ... ؟'
+            ];
+            document.getElementById('ayatGap').innerText = list[Math.floor(Math.random() * list.length)];
+        }
+
+        // ========== A&B ==========
+        function pilihArea(area) {
+            let player = abTurn === 1 ? document.getElementById('p1') : document.getElementById('p2');
+            player.style.left = area === 'A' ? '15%' : '65%';
+        }
+
+        function nextAB() {
+            abTurn = abTurn === 1 ? 2 : 1;
+            document.getElementById('abTurn').innerText = 'Giliran Player ' + abTurn;
+            let q = [
+                { q: 'Siapa nabi pertama?', a: 'Nabi Adam', b: 'Nabi Ibrahim' },
+                { q: 'Apa kitab suci umat Islam?', a: 'Al-Qur\'an', b: 'Injil' },
+                { q: 'Berapa rakaat shalat subuh?', a: '2 rakaat', b: '4 rakaat' }
+            ][Math.floor(Math.random() * 3)];
+            document.getElementById('abQuest').innerText = q.q;
+            document.getElementById('areaAText').innerText = q.a;
+            document.getElementById('areaBText').innerText = q.b;
+        }
+
+        // ========== PIRAMID ==========
+        function pilihPyramid(num) {
+            if (pyramidTurn !== 1) { alert('Giliran Player 2!'); return; }
+            pyramidSelected = num;
+            document.querySelectorAll('.pyramid-num').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+            document.getElementById('clueArea').innerText = pyramidData[num].clue;
+            document.getElementById('chatArea').innerHTML += `<div class="bubble p1">${pyramidData[num].clue}</div>`;
+            pyramidTurn = 2;
+            document.getElementById('pyramidTurn').innerText = 'Giliran Player 2 · Tebak';
+        }
+
+        function tebakPyramid() {
+            if (pyramidTurn !== 2) { alert('Giliran Player 1!'); return; }
+            if (!pyramidSelected) { alert('Pilih angka dulu!'); return; }
+            let tebakan = document.getElementById('tebakInput').value.toLowerCase().trim();
+            if (!tebakan) return;
+            document.getElementById('chatArea').innerHTML += `<div class="bubble p2">${tebakan}</div>`;
+            let soal = pyramidData[pyramidSelected];
+            let benar = soal.keywords.some(k => tebakan.includes(k));
+            let hasil = document.getElementById('hasilPyramid');
+            hasil.style.display = 'block';
+            if (benar) {
+                hasil.className = 'result-box correct';
+                hasil.innerText = '✅ Benar! +10 poin';
+                document.querySelector('.pyramid-num.selected').classList.add('correct');
+            } else {
+                hasil.className = 'result-box wrong';
+                hasil.innerText = '❌ Salah, coba lagi';
+                document.querySelector('.pyramid-num.selected').classList.add('wrong');
+            }
+            document.getElementById('tebakInput').value = '';
+        }
+
+        function nextPyramid() {
+            pyramidTurn = 1;
+            pyramidSelected = null;
+            document.getElementById('pyramidTurn').innerText = 'Giliran Player 1 · Beri Clue';
+            document.getElementById('clueArea').innerText = 'Klik angka untuk lihat clue';
+            document.getElementById('chatArea').innerHTML = '';
+            document.getElementById('hasilPyramid').style.display = 'none';
+            document.querySelectorAll('.pyramid-num').forEach(el => {
+                el.classList.remove('selected','correct','wrong');
+            });
+        }
+
+        // ========== VIDEO ==========
+        function playVideo(l) {
+            document.getElementById('videoModal').style.display = 'flex';
+            document.getElementById('modalTitle').innerText = 'Tutorial ' + l;
+            document.getElementById('videoFrame').src = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+        }
+
+        function closeVideo() {
+            document.getElementById('videoModal').style.display = 'none';
+            document.getElementById('videoFrame').src = '';
+        }
+
+        // ========== FORM ==========
+        document.getElementById('daftarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let data = {
+                nama: document.getElementById('nama').value,
+                kelas: document.getElementById('kelas').value,
+                wa: document.getElementById('wa').value,
+                lomba: document.getElementById('lomba').value,
+                partner: document.getElementById('partner').value,
+                timestamp: new Date().toLocaleString('id-ID')
+            };
+            pendaftar.push(data);
+            localStorage.setItem('situng_islami', JSON.stringify(pendaftar));
+            updateStats();
+            alert('✅ Pendaftaran berhasil!');
+            this.reset();
+        });
+
+        // ========== STATS ==========
+        function updateStats() {
+            let total = pendaftar.length;
+            let s = pendaftar.filter(p => p.lomba === 'SAHAYA').length;
+            let a = pendaftar.filter(p => p.lomba === 'A&B').length;
+            let p = pendaftar.filter(p => p.lomba === 'PIRAMID').length;
+            document.getElementById('totalPeserta').innerText = total;
+            document.getElementById('totalSahaya').innerText = s;
+            document.getElementById('totalAB').innerText = a;
+            document.getElementById('totalPiramid').innerText = p;
+            if (isAdmin) tampilAdminData();
+        }
+
+        // ========== ADMIN ==========
+        function loginAdmin() {
+            if (document.getElementById('adminPass').value === 'syaifulhamid') {
+                isAdmin = true;
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('adminPanel').classList.add('show');
+                tampilAdminData();
+                document.getElementById('loginError').style.display = 'none';
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            document.getElementById('loginBox').style.display = 'block';
+            document.getElementById('adminPanel').classList.remove('show');
+            document.getElementById('adminPass').value = '';
+        }
+
+        function tampilAdminData() {
+            let mini = document.getElementById('miniStats');
+            mini.innerHTML = `
+                <div><span class="angka">${pendaftar.length}</span><div>Total</div></div>
+                <div><span class="angka">${pendaftar.filter(p=>p.lomba==='SAHAYA').length}</span><div>Sahaya</div></div>
+                <div><span class="angka">${pendaftar.filter(p=>p.lomba==='A&B').length}</span><div>A&B</div></div>
+                <div><span class="angka">${pendaftar.filter(p=>p.lomba==='PIRAMID').length}</span><div>Piramid</div></div>
+            `;
+            let list = document.getElementById('dataList');
+            list.innerHTML = '';
+            pendaftar.slice().reverse().forEach((p,i) => {
+                list.innerHTML += `
+                    <div class="data-item">
+                        <div style="font-weight:600; margin-bottom:6px;">${p.nama}</div>
+                        <div>📚 ${p.kelas}</div>
+                        <div>📱 ${p.wa}</div>
+                        <div>🏆 ${p.lomba}</div>
+                        ${p.partner ? `<div>👥 ${p.partner}</div>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function exportData() {
+            let csv = "No,Nama,Kelas,WA,Lomba,Partner,Tanggal\n";
+            pendaftar.forEach((p,i) => csv += `${i+1},${p.nama},${p.kelas},${p.wa},${p.lomba},${p.partner||'-'},${p.timestamp}\n`);
+            let blob = new Blob([csv], {type:'text/csv'});
+            let a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'situng_islami.csv';
+            a.click();
+        }
+
+        function hapusData() {
+            if (confirm('Hapus semua data?')) {
+                pendaftar = [];
+                localStorage.setItem('situng_islami', JSON.stringify(pendaftar));
+                updateStats();
+                tampilAdminData();
+            }
+        }
+
+        // ========== COUNTDOWN ==========
+        function updateCountdown() {
+            let target = new Date('March 1, 2026').getTime();
+            let now = new Date().getTime();
+            let diff = target - now;
+            if (diff <= 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                return;
+            }
+            document.getElementById('days').innerText = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').innerText = Math.floor((diff % (86400000)) / (3600000));
+            document.getElementById('minutes').innerText = Math.floor((diff % 3600000) / 60000);
+            document.getElementById('seconds').innerText = Math.floor((diff % 60000) / 1000);
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        updateStats();
+        showLomba('sahaya');
+    </script>
+</body>
+</html>
